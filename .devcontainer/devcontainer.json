@@ -1,0 +1,28 @@
+{
+  "name": "gflow-cli with Android-accessible desktop",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  "postCreateCommand": "uv tool install --editable .",
+  "postStartCommand": "bash .devcontainer/start-desktop.sh",
+  "remoteEnv": {
+    "DISPLAY": ":1",
+    "GFLOW_CLI_HOME": "/workspaces/gflow-cli/.gflow-data",
+    "GFLOW_CLI_OUTPUT_DIR": "/workspaces/gflow-cli/output"
+  },
+  "forwardPorts": [6080],
+  "portsAttributes": {
+    "6080": {
+      "label": "Google Chrome desktop (noVNC)",
+      "onAutoForward": "openBrowser",
+      "visibility": "private"
+    }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python"
+      ]
+    }
+  }
+}
