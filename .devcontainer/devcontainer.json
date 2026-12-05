@@ -3,7 +3,7 @@
   "build": {
     "dockerfile": "Dockerfile"
   },
-  "postCreateCommand": "uv tool install --editable .",
+  "postCreateCommand": "uv tool install --editable '.[chain,tts]'",
   "postStartCommand": "bash .devcontainer/start-desktop.sh",
   "remoteEnv": {
     "DISPLAY": ":1",
