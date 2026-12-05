@@ -22,4 +22,17 @@ if ! pgrep -f "websockify.*6080" >/dev/null 2>&1; then
   websockify --web=/usr/share/novnc 6080 127.0.0.1:5900 >/tmp/gflow-websockify.log 2>&1 &
 fi
 
-echo "Desktop ready. Open the forwarded port 6080 and choose Connect."
+if ! pgrep -f "google-chrome.*gflow-chrome-profile" >/dev/null 2>&1; then
+  mkdir -p "${GFLOW_CLI_HOME:-/workspaces/gflow-cli/.gflow-data}/chrome-profile"
+  DISPLAY=:1 google-chrome-stable \
+    --no-sandbox \
+    --disable-dev-shm-usage \
+    --disable-gpu \
+    --user-data-dir="${GFLOW_CLI_HOME:-/workspaces/gflow-cli/.gflow-data}/chrome-profile" \
+    --no-first-run \
+    --no-default-browser-check \
+    https://labs.google/fx/tools/flow \
+    >/tmp/gflow-chrome.log 2>&1 &
+fi
+
+echo "Desktop ready. Open forwarded port 6080 to use Google Flow."
